@@ -1,7 +1,7 @@
 {
   "name": "Sổ Chi Tiêu",
   "short_name": "Chi Tiêu",
-  "description": "Sổ theo dõi chi tiêu đơn giản tách 2 mục LAK và VND chạy offline.",
+  "description": "Sổ theo dõi chi tiêu tách 2 mục LAK và VND, chọn tháng/năm ở góc trên và tự điền ngày nhanh.",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
