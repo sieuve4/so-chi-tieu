@@ -15,7 +15,6 @@ header{background:#0f172a;color:#fff;padding:12px;position:sticky;top:0;z-index:
 .bico{width:34px;height:34px;border-radius:8px;background:#4f46e5;display:flex;align-items:center;justify-content:center;font-size:18px}
 .brand h1{margin:0;font-size:15px}
 .brand p{margin:2px 0 0;font-size:11px;color:#94a3b8}
-input[type=month]{background:#1e293b;border:1px solid #475569;color:#fff;padding:7px 10px;border-radius:8px;font-size:13px;font-weight:700;color-scheme:dark;cursor:pointer}
 .tabs{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:10px}
 .tabs button{border:0;border-radius:8px;padding:9px;font-size:13px;font-weight:700;background:#1e293b;color:#cbd5e1;cursor:pointer}
 .tabs button.active-lak{background:#0f766e;color:#fff}
@@ -23,7 +22,7 @@ input[type=month]{background:#1e293b;border:1px solid #475569;color:#fff;padding
 .acts{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:8px}
 .acts button{border:0;border-radius:7px;padding:8px 2px;font-size:11px;font-weight:700;color:#fff;cursor:pointer}
 .be{background:#2563eb}.bi{background:#334155}.bc{background:#059669}.bp{background:#f8fafc;color:#0f172a!important}
-.wrap{padding:10px;max-width:1000px;margin:auto}
+.wrap{padding:10px;max-width:1050px;margin:auto}
 .card{background:#fff;border-radius:12px;border:1px solid #e2e8f0;overflow:hidden;margin-bottom:12px}
 .ch{padding:10px 12px;display:flex;justify-content:space-between;align-items:center;gap:8px;border-bottom:1px solid #e2e8f0;flex-wrap:wrap}
 .ch h2{margin:0;font-size:14px}.ch p{margin:2px 0 0;font-size:11px;color:#64748b}
@@ -39,10 +38,12 @@ th{font-size:10px;font-weight:800;text-transform:uppercase;color:#fff;padding:7p
 thead .st{z-index:15}
 tr:nth-child(even) td,tr:nth-child(even) .st{background:#f8fafc}
 td input{width:100%;padding:7px 6px;border:1px solid #cbd5e1;border-radius:6px;font-size:14px;font-weight:600;background:#fff}
-.cd{width:76px;min-width:68px}.cd input{text-align:center;padding:7px 2px}
+.cd{min-width:138px}
+.cd input{text-align:center;padding:6px 4px;font-size:13px}
 .cdesc{min-width:165px}.cdesc input{text-align:left;font-weight:500}
 .cm{min-width:128px}.cm input{text-align:right;padding-right:8px}
-.ca{min-width:52px}
+.ca{min-width:92px;white-space:nowrap}
+.baddRow{background:#dcfce7;color:#15803d;border:1px solid #86efac;border-radius:6px;padding:5px 7px;font-size:11px;font-weight:800;cursor:pointer;margin-right:4px}
 .bdel{background:#fee2e2;color:#b91c1c;border:1px solid #fca5a5;border-radius:6px;padding:5px 7px;font-size:11px;font-weight:800;cursor:pointer}
 .fg{display:grid;grid-template-columns:1fr;gap:8px;padding:12px}
 @media(min-width:600px){.fg{grid-template-columns:1fr 1fr}}
@@ -51,14 +52,13 @@ td input{width:100%;padding:7px 6px;border:1px solid #cbd5e1;border-radius:6px;f
 .fv{background:linear-gradient(135deg,#1d4ed8,#1e3a8a)}
 .ft{font-size:11px;font-weight:700;opacity:.9}.fm{font-size:20px;font-weight:800;margin:4px 0}.fd{font-size:11px;opacity:.9}
 .hide{display:none!important}
-@media print{.tabs,.acts,.bgrp,.bdel{display:none!important}header,.st{position:static}.tw{overflow:visible}body{background:#fff;padding:0}}
+@media print{.tabs,.acts,.bgrp,.baddRow,.bdel,.ca-col{display:none!important}header,.st{position:static}.tw{overflow:visible}body{background:#fff;padding:0}}
 </style>
 </head>
 <body>
 <header>
   <div class="htop">
-    <div class="brand"><div class="bico">🧾</div><div><h1>Sổ Chi Tiêu</h1><p>Chọn tháng/năm góc trên • Tự gõ ngày siêu nhanh</p></div></div>
-    <input type="month" id="mp" title="Chọn tháng và năm"/>
+    <div class="brand"><div class="bico">🧾</div><div><h1>Sổ Chi Tiêu</h1><p>Chọn lịch ngày • Bấm <b>+</b> để thêm dòng cùng ngày</p></div></div>
   </div>
   <div class="tabs">
     <button id="tLAK" class="active-lak" onclick="sw('lak')">🇱🇦 Chi LAK (Kíp Lào)</button>
@@ -75,34 +75,34 @@ td input{width:100%;padding:7px 6px;border:1px solid #cbd5e1;border-radius:6px;f
 <div class="wrap">
   <section class="card" id="sLAK">
     <div class="ch">
-      <div><h2 id="hLAK">Bảng Chi Tiêu (LAK - Kíp Lào)</h2><p>Chỉ cần gõ số ngày (VD: 1, 15, 22). Số tiền tự thêm dấu phẩy.</p></div>
+      <div><h2>Bảng Chi Tiêu (LAK - Kíp Lào)</h2><p>Chọn lịch ngày • Bấm nút <b>+</b> cuối dòng để chèn thêm mục cùng ngày.</p></div>
       <div class="bgrp">
         <button class="baddTop" onclick="addR('lak')">+ Thêm dòng</button>
         <button class="bclr" onclick="clr('lak')">Xóa trắng</button>
       </div>
     </div>
     <div class="tw"><table>
-      <thead><tr><th class="t1 st">#</th><th class="t1">Ngày</th><th class="t2">Nội dung</th><th class="t3-lak">Số tiền chi (LAK)</th><th class="t4">Xóa</th></tr></thead>
+      <thead><tr><th class="t1 st">#</th><th class="t1">Ngày/Tháng/Năm</th><th class="t2">Nội dung</th><th class="t3-lak">Số tiền chi (LAK)</th><th class="t4 ca-col">Thêm / Xóa</th></tr></thead>
       <tbody id="bLAK"></tbody>
     </table></div>
   </section>
 
   <section class="card hide" id="sVND">
     <div class="ch">
-      <div><h2 id="hVND">Bảng Chi Tiêu (VND - Tiền Việt)</h2><p>Chỉ cần gõ số ngày (VD: 1, 15, 22). Số tiền tự thêm dấu phẩy.</p></div>
+      <div><h2>Bảng Chi Tiêu (VND - Tiền Việt)</h2><p>Chọn lịch ngày • Bấm nút <b>+</b> cuối dòng để chèn thêm mục cùng ngày.</p></div>
       <div class="bgrp">
         <button class="baddTop" onclick="addR('vnd')">+ Thêm dòng</button>
         <button class="bclr" onclick="clr('vnd')">Xóa trắng</button>
       </div>
     </div>
     <div class="tw"><table>
-      <thead><tr><th class="t1 st">#</th><th class="t1">Ngày</th><th class="t2">Nội dung</th><th class="t3-vnd">Số tiền chi (VND)</th><th class="t4">Xóa</th></tr></thead>
+      <thead><tr><th class="t1 st">#</th><th class="t1">Ngày/Tháng/Năm</th><th class="t2">Nội dung</th><th class="t3-vnd">Số tiền chi (VND)</th><th class="t4 ca-col">Thêm / Xóa</th></tr></thead>
       <tbody id="bVND"></tbody>
     </table></div>
   </section>
 
   <section class="card">
-    <div class="ch"><div><h2 id="hSum">📊 Tổng Hợp Chi Tiêu</h2><p>Tách riêng 2 quỹ LAK và VND theo tháng đang chọn</p></div></div>
+    <div class="ch"><div><h2>📊 Tổng Hợp Chi Tiêu</h2><p>Tách riêng 2 quỹ LAK và VND</p></div></div>
     <div class="fg">
       <div class="fc fl"><div class="ft">QUỸ CHI LAK (Kíp Lào)</div><div class="fm" id="lTot">0 LAK</div><div class="fd" id="lCnt">0 khoản chi</div></div>
       <div class="fc fv"><div class="ft">QUỸ CHI VND (Việt Nam Đồng)</div><div class="fm" id="vTot">0 VND</div><div class="fd" id="vCnt">0 khoản chi</div></div>
@@ -110,16 +110,14 @@ td input{width:100%;padding:7px 6px;border:1px solid #cbd5e1;border-radius:6px;f
   </section>
 </div>
 <script>
-const PK='so_chi_tieu_v4_',$=id=>document.getElementById(id);
+const KEY='so_chi_tieu_v5',$=id=>document.getElementById(id);
 if('serviceWorker'in navigator)addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
 const pNum=v=>{let s=String(v||'').replace(/[^\d]/g,'');return s?parseInt(s,10):0};
 const fM=n=>Math.round(n||0).toLocaleString('en-US');
 const esc=s=>String(s||'').replace(/"/g,'&quot;');
-function mkRow(){return{d:'',desc:'',m:''}}
+function mkRow(d){return{d:d||'',desc:'',m:''}}
 function mkList(){let a=[];for(let i=0;i<10;i++)a.push(mkRow());return a}
-const now=new Date(),defM=`${now.getFullYear()}-${String(now.getMonth()+1).padStart(2,'0')}`;
-let cur=defM,D={lak:mkList(),vnd:mkList()};
-$('mp').value=defM;
+let D={lak:mkList(),vnd:mkList()};
 
 function sw(tp){
   let isL=tp=='lak';
@@ -129,46 +127,47 @@ function sw(tp){
   $('tVND').className=!isL?'active-vnd':'';
 }
 
-function onlyDay(s){
+function normDate(s,monthFallback){
   if(!s)return'';
   s=String(s).trim();
-  let m=s.match(/^\d{4}-\d{2}-(\d{1,2})$/);
-  if(m)return String(parseInt(m[1],10));
-  return s;
-}
-
-function normList(arr){
-  if(!Array.isArray(arr)||!arr.length)return mkList();
-  return arr.map(o=>({d:onlyDay(o.d),desc:o.desc||'',m:o.m?fM(pNum(o.m)):''}));
-}
-
-function load(m){
-  cur=m;
-  let raw=localStorage.getItem(PK+m);
-  if(raw){
-    try{let x=JSON.parse(raw);D={lak:normList(x.lak),vnd:normList(x.vnd)}}catch(e){D={lak:mkList(),vnd:mkList()}}
-  }else{
-    let old=m===defM?(localStorage.getItem('so_chi_tieu_v3')||null):null;
-    if(old){
-      try{let x=JSON.parse(old);D={lak:normList(x.lak),vnd:normList(x.vnd)}}catch(e){D={lak:mkList(),vnd:mkList()}}
-    }else{
-      D={lak:mkList(),vnd:mkList()};
-    }
+  if(/^\d{4}-\d{2}-\d{2}$/.test(s))return s;
+  let m=s.match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})$/);
+  if(m)return `${m[3]}-${m[2].padStart(2,'0')}-${m[1].padStart(2,'0')}`;
+  if(/^\d{1,2}$/.test(s)&&monthFallback&&/^\d{4}-\d{2}$/.test(monthFallback)){
+    return `${monthFallback}-${s.padStart(2,'0')}`;
   }
-  let[y,mo]=m.split('-');
-  $('hLAK').textContent=`Bảng Chi Tiêu LAK (${mo}/${y})`;
-  $('hVND').textContent=`Bảng Chi Tiêu VND (${mo}/${y})`;
-  $('hSum').textContent=`📊 Tổng Hợp Chi Tiêu (${mo}/${y})`;
+  return'';
+}
+
+function normList(arr,monthFallback){
+  if(!Array.isArray(arr)||!arr.length)return mkList();
+  return arr.map(o=>({d:normDate(o.d,monthFallback),desc:o.desc||'',m:o.m?fM(pNum(o.m)):''}));
+}
+
+function load(){
+  let raw=localStorage.getItem(KEY)||localStorage.getItem('so_chi_tieu_v3');
+  if(raw){
+    try{
+      let x=JSON.parse(raw);
+      D={lak:normList(x.lak,x.month),vnd:normList(x.vnd,x.month)};
+    }catch(e){D={lak:mkList(),vnd:mkList()}}
+  }
   rTb('lak');rTb('vnd');sum();
 }
 
-function save(){localStorage.setItem(PK+cur,JSON.stringify({month:cur,lak:D.lak,vnd:D.vnd}));sum()}
+function save(){localStorage.setItem(KEY,JSON.stringify(D));sum()}
 
 function rTb(tp){
   let h='';
   D[tp].forEach((x,i)=>{
     let a=pNum(x.m);
-    h+=`<tr><td class="st">${i+1}</td><td class="cd"><input type="text" inputmode="numeric" maxlength="2" placeholder="Ngày" value="${esc(x.d)}" oninput="u('${tp}',${i},'d',this.value)"/></td><td class="cdesc"><input type="text" placeholder="Ăn uống, đi chợ, điện, quota..." value="${esc(x.desc)}" oninput="u('${tp}',${i},'desc',this.value)"/></td><td class="cm"><input type="text" inputmode="numeric" placeholder="0" value="${a>0?fM(a):''}" oninput="uMoney('${tp}',${i},this)"/></td><td class="ca"><button class="bdel" onclick="del('${tp}',${i})">Xóa</button></td></tr>`;
+    h+=`<tr>`+
+      `<td class="st">${i+1}</td>`+
+      `<td class="cd"><input type="date" value="${esc(x.d)}" onchange="u('${tp}',${i},'d',this.value)"/></td>`+
+      `<td class="cdesc"><input type="text" placeholder="Ăn uống, đi chợ, điện, quota..." value="${esc(x.desc)}" oninput="u('${tp}',${i},'desc',this.value)"/></td>`+
+      `<td class="cm"><input type="text" inputmode="numeric" placeholder="0" value="${a>0?fM(a):''}" oninput="uMoney('${tp}',${i},this)"/></td>`+
+      `<td class="ca ca-col"><button class="baddRow" title="Thêm dòng ngay bên dưới cùng ngày" onclick="insAfter('${tp}',${i})">+</button><button class="bdel" onclick="del('${tp}',${i})">Xóa</button></td>`+
+    `</tr>`;
   });
   $(tp=='lak'?'bLAK':'bVND').innerHTML=h;
 }
@@ -182,26 +181,35 @@ function uMoney(tp,i,el){
 }
 function u(tp,i,f,v){D[tp][i][f]=v;save()}
 function addR(tp){D[tp].push(mkRow());rTb(tp);save()}
+function insAfter(tp,i){
+  let sameDate=D[tp][i].d||'';
+  D[tp].splice(i+1,0,mkRow(sameDate));
+  rTb(tp);
+  save();
+}
 function del(tp,i){
   if(D[tp].length<=1){D[tp][0]=mkRow()}else{D[tp].splice(i,1)}
   rTb(tp);save();
 }
 function clr(tp){
   let nm=tp=='lak'?'Chi LAK':'Chi VND';
-  if(!confirm(`Xóa trắng toàn bộ mục ${nm} tháng ${cur}?`))return;
+  if(!confirm(`Xóa trắng toàn bộ mục ${nm}?`))return;
   D[tp]=mkList();rTb(tp);save();
 }
 function sum(){
   let tl=0,cl=0,tv=0,cv=0;
-  D.lak.forEach(x=>{let a=pNum(x.m);if(a>0||x.desc.trim()||String(x.d).trim()){cl++;tl+=a}});
-  D.vnd.forEach(x=>{let a=pNum(x.m);if(a>0||x.desc.trim()||String(x.d).trim()){cv++;tv+=a}});
+  D.lak.forEach(x=>{let a=pNum(x.m);if(a>0||x.desc.trim()||x.d){cl++;tl+=a}});
+  D.vnd.forEach(x=>{let a=pNum(x.m);if(a>0||x.desc.trim()||x.d){cv++;tv+=a}});
   $('lTot').textContent=fM(tl)+' LAK';
   $('lCnt').textContent=cl+' khoản chi';
   $('vTot').textContent=fM(tv)+' VND';
   $('vCnt').textContent=cv+' khoản chi';
 }
 function dl(txt,name,type){let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([txt],{type}));a.download=name;a.click();URL.revokeObjectURL(a.href)}
-function exJ(){dl(JSON.stringify({month:cur,lak:D.lak,vnd:D.vnd},null,2),`so_chi_tieu_${cur}.json`,'application/json')}
+function exJ(){
+  let today=new Date().toISOString().slice(0,10);
+  dl(JSON.stringify(D,null,2),`so_chi_tieu_${today}.json`,'application/json');
+}
 function imJ(e){
   let f=e.target.files[0];if(!f)return;
   let rd=new FileReader();
@@ -209,9 +217,8 @@ function imJ(e){
     try{
       let x=JSON.parse(ev.target.result);
       if(x.lak||x.vnd){
-        if(x.month){cur=x.month;$('mp').value=cur}
-        D={lak:normList(x.lak),vnd:normList(x.vnd)};
-        save();load(cur);alert('Nhập thành công!');
+        D={lak:normList(x.lak,x.month),vnd:normList(x.vnd,x.month)};
+        save();rTb('lak');rTb('vnd');alert('Nhập thành công!');
       }else if(Array.isArray(x)){
         D.lak=normList(x);
         save();rTb('lak');alert('Nhập dữ liệu cũ vào mục Chi LAK thành công!');
@@ -221,20 +228,20 @@ function imJ(e){
   rd.readAsText(f);e.target.value='';
 }
 function exC(){
-  let L=['SO CHI TIEU '+cur,'LoaiTien,STT,Ngay,NoiDung,SoTienChi'];
+  let today=new Date().toISOString().slice(0,10);
+  let L=['SO CHI TIEU','LoaiTien,STT,Ngay,NoiDung,SoTienChi'];
   ['lak','vnd'].forEach(tp=>{
     let nm=tp.toUpperCase();
     D[tp].forEach((x,i)=>{
       let a=pNum(x.m);
-      if(String(x.d).trim()||a>0||x.desc.trim()){
+      if(x.d||a>0||x.desc.trim()){
         L.push(`${nm},${i+1},"${x.d}","${(x.desc||'').replace(/"/g,'""')}",${a}`);
       }
     });
   });
-  dl('\uFEFF'+L.join('\n'),`so_chi_tieu_${cur}.csv`,'text/csv;charset=utf-8;');
+  dl('\uFEFF'+L.join('\n'),`so_chi_tieu_${today}.csv`,'text/csv;charset=utf-8;');
 }
-$('mp').onchange=e=>{if(e.target.value)load(e.target.value)};
-load(defM);
+load();
 </script>
 </body>
 </html>
