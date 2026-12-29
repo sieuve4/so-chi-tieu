@@ -205,7 +205,87 @@ function sum(){
   $('vTot').textContent=fM(tv)+' VND';
   $('vCnt').textContent=cv+' khoản chi';
 }
-function dl(txt,name,type){let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([txt],{type}));a.download=name;a.click();URL.revokeObjectURL(a.href)}
+
+// ===== HÀM dl() HỖ TRỢ XUẤT JSON / CSV TRỰC TIẾP TRÊN APK ANDROID =====
+async function dl(txt,name,type){
+  // 1) Ưu tiên Capacitor Plugins nếu app đã cài @capacitor/filesystem & @capacitor/share
+  const cap=window.Capacitor;
+  const plugins=cap&&cap.Plugins?cap.Plugins:null;
+  let savedToDocs=false;
+  let savedUri='';
+
+  if(plugins&&plugins.Filesystem&&typeof plugins.Filesystem.writeFile==='function'){
+    try{
+      const res=await plugins.Filesystem.writeFile({
+        path:name,
+        data:txt,
+        directory:'DOCUMENTS',
+        encoding:'utf8',
+        recursive:true
+      });
+      savedToDocs=true;
+      if(res&&res.uri)savedUri=res.uri;
+    }catch(e){
+      console.warn('Capacitor Filesystem writeFile error:',e);
+    }
+  }
+
+  // Mở bảng Chia sẻ / Lưu file của Android qua @capacitor/share (nếu có)
+  if(plugins&&plugins.Share&&typeof plugins.Share.share==='function'&&savedUri){
+    try{
+      await plugins.Share.share({
+        title:name,
+        text:'Xuất file '+name,
+        url:savedUri,
+        dialogTitle:'Lưu hoặc chia sẻ '+name
+      });
+      return;
+    }catch(e){
+      if(e&&String(e.message||'').toLowerCase().includes('cancel'))return;
+    }
+  }
+
+  if(savedToDocs){
+    alert('✅ Đã lưu file "'+name+'" vào thư mục Documents trên máy!');
+    return;
+  }
+
+  // 2) Fallback Web Share API (hỗ trợ mở bảng Chia sẻ / Lưu file trên Android WebView mới)
+  try{
+    const file=new File([txt],name,{type:type||'application/octet-stream'});
+    if(navigator.canShare&&navigator.canShare({files:[file]})){
+      await navigator.share({files:[file],title:name});
+      return;
+    }
+  }catch(e){
+    if(e&&e.name==='AbortError')return;
+  }
+
+  // 3) Fallback tải xuống kiểu trình duyệt thường
+  try{
+    const blob=new Blob([txt],{type:type||'application/octet-stream'});
+    const url=URL.createObjectURL(blob);
+    const a=document.createElement('a');
+    a.href=url;
+    a.download=name;
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    setTimeout(()=>URL.revokeObjectURL(url),1500);
+    return;
+  }catch(e){}
+
+  // 4) Fallback cuối: Copy vào bộ nhớ tạm hoặc hiển thị để copy thủ công
+  if(navigator.clipboard&&navigator.clipboard.writeText){
+    try{
+      await navigator.clipboard.writeText(txt);
+      alert('Đã sao chép nội dung "'+name+'" vào bộ nhớ tạm! Bạn có thể dán vào Ghi chú hoặc gửi Zalo để lưu.');
+      return;
+    }catch(e){}
+  }
+  prompt('Sao chép thủ công nội dung file '+name+':',txt);
+}
+
 function exJ(){
   let today=new Date().toISOString().slice(0,10);
   dl(JSON.stringify(D,null,2),`so_chi_tieu_${today}.json`,'application/json');
