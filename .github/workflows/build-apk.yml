@@ -31,7 +31,7 @@ jobs:
           if [ -f manifest.json ]; then cp manifest.json www/; fi
           if [ -f sw.js ]; then cp sw.js www/; fi
           npm init -y
-          npm install @capacitor/core @capacitor/cli @capacitor/android
+          npm install @capacitor/core @capacitor/cli @capacitor/android @capacitor/filesystem @capacitor/share
           npx cap init "So Chi Tieu" "com.sieuve4.sochitieu" --web-dir=www
           npx cap add android
           npx cap sync android
